@@ -1,0 +1,3 @@
+# ADR-006 · Coordinación sintética mínima
+
+Estado: recomendación experimental, no decisión definitiva para producción. Para tres pasos secuenciales se recomienda un controlador mínimo, manteniendo la admisión y Budget Shield de Nexus. LangGraph aporta grafos y persistencia; PydanticAI aporta agentes y adaptadores tipados. En esta prueba ambos necesitan dependencias y código de integración adicionales sin reducir el controlador de seguridad común. Revaluar con flujos recuperables, herramientas autorizadas y medición en Mint antes de seleccionar un motor de producción. El experimento no habilita solicitudes reales, no reserva la plaza global y no demuestra cancelación remota. Alternativas, métricas y límites: [informe](../reports/Nexus%20Agent%20Lab.md).

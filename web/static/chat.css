@@ -1,0 +1,73 @@
+#chat {flex:1; display:flex; flex-direction:column; padding:0 26px; min-height:min-content}
+.chat-heading {font-size:13px; color:var(--muted); margin-bottom:18px}
+.chat-heading button {font-size:12px; padding:7px 10px}
+.chat-center {width:min(740px,100%); margin:auto; padding:26px 0 64px}
+#welcome {text-align:center; margin-bottom:34px}
+#orb {display:block; margin:0 auto 19px; filter:drop-shadow(0 0 18px #8865ff52)}
+#welcome h2 {font-size:clamp(29px,3.4vw,42px); font-weight:600; letter-spacing:-1.6px}
+#welcome p {font-size:16px; margin-top:9px}
+#chat-form {background:var(--surface); border:1px solid var(--edge); border-radius:23px; padding:20px 18px 15px; box-shadow:var(--shadow); transition:border-color .18s}
+#chat-form:focus-within {border-color:var(--accent)}
+#chat-prompt {display:block; background:transparent; width:100%; min-height:72px; max-height:28vh; resize:none; field-sizing:content; font-size:16px; padding:0 4px; border:0; outline:0}
+#chat-prompt::placeholder {color:var(--muted)}
+.toolbar {display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px}
+#picker {color:var(--text); padding:7px 6px; background:transparent; min-width:0; font-weight:500}
+#picker span {overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+#picker:hover {background:var(--surface2)}
+#picker i:first-child {color:var(--accent)}
+#picker i:last-child svg {width:15px; color:var(--muted)}
+#chat-send {width:39px; height:39px; border-radius:50%; flex-shrink:0}
+#chat-send svg {width:22px; height:22px; stroke-width:2}
+#suggestions {display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:23px}
+#suggestions button {border:1px solid var(--line); color:var(--muted); background:transparent; font-size:13px; font-weight:500; padding:9px 15px; border-radius:30px}
+#suggestions button:hover {background:var(--surface); color:var(--text)}
+#suggestions svg {width:16px; height:16px}
+#suggestions i {color:var(--accent)}
+#suggestions button:nth-child(2) i {color:var(--accent2)}
+#suggestions button:nth-child(3) i {color:#80aefc}
+#suggestions button:nth-child(4) i {color:var(--warning)}
+#chat-budget {color:var(--muted); font-size:13px; display:flex; align-items:center; justify-content:center; gap:8px; padding:20px 0 26px}
+#chat-budget svg {width:16px}
+#chat-status:not(:empty) {text-align:center; font-size:14px; margin-top:14px}
+#chat.talking {min-height:0}
+.talking .chat-center {display:flex; flex:1; flex-direction:column; min-height:0; padding:0}
+#conversation {flex:1; overflow:auto; padding:20px 5px; scrollbar-width:thin}
+#conversation p {white-space:pre-wrap; overflow-wrap:anywhere; color:var(--text); line-height:1.7}
+#conversation .question {margin:0 0 25px auto; max-width:85%; width:fit-content; background:var(--active); padding:12px 18px; border-radius:17px 17px 3px 17px}
+#conversation .answer {margin:7px 0 34px}
+#conversation small {color:var(--accent)}
+dialog {width:min(410px,94vw); border:1px solid var(--edge); background:var(--surface); color:var(--text); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow)}
+dialog::backdrop {background:#08081799}
+dialog h2 {font-size:20px}
+dialog p {font-size:14px; margin:14px 0}
+@media(max-width:600px) {
+    #chat {padding:0 16px}
+    .chat-center {padding:24px 0}
+    #welcome {margin-bottom:26px}
+    #welcome p {font-size:14px}
+    #orb {height:80px; margin-bottom:14px}
+    #suggestions {gap:8px; max-width:330px; margin:18px auto 0}
+    #suggestions button {padding:8px 13px}
+    #chat-form {padding:16px 12px 11px}
+    #chat-budget {font-size:12px}
+    #conversation {min-height:120px}
+}
+
+#orb {animation: orbital-drift 30s linear infinite; transform-origin:50% 50%; color:var(--accent)}
+#orb g {animation: orbital-wobble 17s ease-in-out infinite alternate; transform-origin:50% 50%}
+@keyframes orbital-drift {to {rotate:1turn}}
+@keyframes orbital-wobble {from {transform:scale(.95) rotate(-7deg);opacity:.8}to {transform:scale(1.04) rotate(7deg);opacity:1}}
+body.chat-hidden #orb {animation-play-state:paused}
+@media (max-width:780px) {body.open #orb {animation-play-state:paused}}
+:root[data-theme="light"] #orb {filter:drop-shadow(0 3px 10px #7966dd20)}
+#diagnostic-result {white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.65 ui-monospace,monospace;color:var(--muted)}
+#models {width:min(580px,calc(100vw - 28px)); max-height:min(90dvh,720px); overflow:auto;
+    border:1px solid var(--edge); border-radius:var(--radius); padding:20px;
+    background:var(--surface); color:var(--text); box-shadow:var(--shadow)}
+#models::backdrop {background:#08090dbb;backdrop-filter:blur(3px)}
+#models label {display:grid;gap:7px;margin:13px 0;color:var(--text);font-size:14px}
+#models select {min-width:0;width:100%;border:1px solid var(--edge);border-radius:9px;
+    padding:10px 12px;background:var(--bg);color:var(--text)}
+#models p {margin:15px 0;color:var(--muted);font-size:13px}
+@media(max-width:780px) {#models {padding:16px}}
+@media(prefers-reduced-motion:reduce) {#orb,#orb g {animation:none !important;}}

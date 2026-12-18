@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexus Studio</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/chat.css">
+<link rel="stylesheet" href="/spaces.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<aside id="sidebar">
+    <div class="brand">
+        <svg aria-hidden="true" viewBox="0 0 36 36" width="34" height="34">
+            <defs><linearGradient id="ribbon" x2="1" y2="1"><stop stop-color="#dcd3ff"/><stop offset=".5" stop-color="#a08aff"/><stop offset="1" stop-color="#7178fa"/></linearGradient></defs>
+            <path fill="url(#ribbon)" d="M2 29V9Q2 3 8 3h2l16 18V7l8-5v25q0 6-6 6h-2L10 15v13l-8 5z"/>
+            <path fill="#5942c9" opacity=".65" d="m10 15-8-6 8 14zm16 6 8 6-8-14z"/>
+        </svg>
+        Nexus <span>Studio</span>
+        <button id="collapse" class="icon-button" aria-label="Ocultar barra lateral" data-icon="sidebar"></button>
+    </div>
+    <button id="new-mission"><i data-icon="plus"></i>Nueva misión<kbd>Ctrl K</kbd></button>
+    <nav aria-label="Espacios">
+        <h2>Espacios</h2>
+        <a href="#overview"><i data-icon="grid"></i>Inicio</a>
+        <a href="#agents"><i data-icon="agents"></i>Agentes</a>
+        <a href="#missions"><i data-icon="workflow"></i>Misiones</a>
+        <a href="#chat"><i data-icon="chat"></i>Chat</a>
+    </nav>
+    <nav aria-label="Gestión">
+        <h2>Gestión</h2>
+        <a href="#budget"><i data-icon="chart"></i>Consumo</a>
+    </nav>
+    <nav class="bottom" aria-label="Personal">
+        <a href="#settings"><i data-icon="gear"></i>Ajustes</a>
+        <a href="#accounts" id="profile"><i class="avatar" data-icon="person"></i><span>Mis cuentas<small id="profile-info">Cargando…</small></span><i data-icon="right"></i></a>
+    </nav>
+</aside>
+<button id="scrim" aria-label="Cerrar menú" hidden></button>
+<main>
+    <header>
+        <button id="expand" class="icon-button" data-icon="sidebar" aria-label="Abrir barra lateral"></button>
+        <h1 id="page-title" tabindex="-1">Chat</h1>
+        <span id="local"><b></b>Entorno local</span>
+        <button id="theme" class="icon-button" aria-label="Cambiar tema" title="Cambiar tema" data-icon="sun"></button>
+    </header>
+    <div id="global-error" role="alert" hidden></div>
+    <section id="chat" class="view">
+        <div class="chat-center">
+            <div class="split chat-heading"><span>Interacción directa · Simulación local</span><button id="new-chat" class="secondary" type="button"><i data-icon="plus"></i>Nueva conversación</button></div>
+            <div id="welcome">
+                <svg id="orb" aria-hidden="true" width="112" height="104" viewBox="-55 -52 110 104">
+                    <defs><linearGradient id="silk" x1="0" y1="0" x2=".9" y2="1">
+                        <stop stop-color="#8bdfff"/><stop offset=".32" stop-color="#8a83ff"/>
+                        <stop offset=".68" stop-color="#bc89ff"/><stop offset="1" stop-color="#7775ff"/>
+                    </linearGradient></defs>
+                    <g fill="none" stroke="url(#silk)" stroke-width=".85"></g>
+                </svg>
+                <h2>¿Qué quieres hacer hoy?</h2>
+                <p>Estudia, investiga y desarrolla tus ideas.</p>
+            </div>
+            <div id="conversation" role="log" aria-label="Conversación actual" hidden></div>
+            <form id="chat-form">
+                <textarea id="chat-prompt" rows="2" aria-label="Solicitud" required maxlength="1000" placeholder="Escribe tu solicitud…"></textarea>
+                <div class="toolbar">
+                    <button id="picker" type="button" aria-haspopup="dialog"><i data-icon="layers"></i><span>Eco local</span><i data-icon="down"></i></button>
+                    <button id="chat-send" aria-label="Simular solicitud" title="Enviar · Intro" data-icon="arrow"></button>
+                    <button id="chat-cancel" class="secondary" type="button" hidden>Cancelar</button>
+                </div>
+            </form>
+            <p id="chat-status" role="status"></p>
+            <div id="suggestions">
+                <button data-fill="Ayúdame a estudiar "><i data-icon="book"></i>Estudiar</button>
+                <button data-fill="Crea un plan para "><i data-icon="calendar"></i>Planificar</button>
+                <button data-fill="Ayúdame a programar "><i data-icon="code"></i>Programar</button>
+                <button data-fill="Dame ideas para "><i data-icon="bulb"></i>Explorar ideas</button>
+            </div>
+        </div>
+        <div id="chat-budget"><i data-icon="shield"></i><span>Simulación local · Sin consumo de créditos</span></div>
+        <dialog id="models" aria-labelledby="models-title">
+            <div class="split"><h2 id="models-title">Proveedor y modelo</h2><button class="icon-button" id="close-models" aria-label="Cerrar" data-icon="close"></button></div>
+            <label>Proveedor<select id="chat-provider"><option value="synthetic">Simulación local</option><option value="openai_codex">OpenAI Codex</option></select></label>
+            <label>Modelo<select id="chat-model"></select></label>
+            <label>Nivel de razonamiento<select id="reasoning"></select></label>
+            <p id="availability"></p><button id="done-models">Listo</button>
+        </dialog>
+    </section>
+    <section class="view space" id="overview" hidden>
+        <span class="eyebrow">MISSION CONTROL</span>
+        <h2>Centro de operaciones</h2>
+        <p>Organiza y dirige tus agentes. Las ejecuciones disponibles ahora son demostraciones sintéticas locales.</p>
+        <div class="tiles">
+            <a class="card" href="#agents"><i data-icon="agents"></i><h3>Agentes</h3><strong id="agent-count">—</strong><span>Configurados en este equipo</span></a>
+            <a class="card" href="#missions"><i data-icon="workflow"></i><h3>Misiones</h3><strong>3 etapas</strong><span>Propuesta · crítica · síntesis</span></a>
+            <a class="card" href="#budget"><i data-icon="shield"></i><h3>Protección</h3><span id="mode">Ejecución real bloqueada</span></a>
+        </div>
+        <div class="split section-heading"><h3>Tu equipo</h3><a href="#agents">Administrar agentes</a></div>
+        <div id="overview-agents" class="agent-grid" aria-live="polite"></div>
+        <div class="card status-banner"><i data-icon="shield"></i><span>Los agentes de esta versión usan respuestas sintéticas; no se contacta a proveedores ni se consumen créditos.</span></div>
+    </section>
+    <section class="view space" id="agents" hidden>
+        <span class="eyebrow">AGENT STUDIO</span>
+        <div class="split"><div><h2>Agentes</h2><p>Define el rol y las instrucciones de los agentes de tu equipo local.</p></div><button id="agent-create"><i data-icon="plus"></i>Crear agente</button></div>
+        <p id="agent-status" role="status" aria-live="polite"></p>
+        <form id="agent-form" class="card editor" hidden>
+            <input id="agent-id" type="hidden">
+            <h3 id="agent-form-title">Nuevo agente</h3>
+            <label>Nombre<input id="agent-name" required maxlength="80" autocomplete="off"></label>
+            <label>Rol<select id="agent-role"><option value="proposal">Propuesta</option><option value="critic">Crítica</option><option value="synthesis">Síntesis</option></select></label>
+            <label>Instrucciones<textarea id="agent-instruction" rows="4" required maxlength="500"></textarea></label>
+            <div class="actions"><button id="agent-save">Guardar agente</button><button id="agent-cancel" class="secondary" type="button">Cancelar</button></div>
+        </form>
+        <div id="agent-list" class="agent-grid" aria-live="polite"></div>
+    </section>
+    <section class="view space" id="missions" hidden>
+        <span class="eyebrow">COORDINACIÓN SINTÉTICA</span>
+        <h2>Nueva misión</h2>
+        <p>Una secuencia local y acotada: un agente propone, otro revisa y un tercero sintetiza. No hay llamadas reales a IA.</p>
+        <form id="mission-form" class="card mission-form">
+            <label>¿Qué objetivo quieres resolver?<textarea id="mission-objective" rows="4" required maxlength="500" placeholder="Describe el objetivo de la misión…"></textarea></label>
+            <fieldset><legend>Equipo de la misión</legend>
+                <label>Propuesta<select id="mission-proposal" data-role="proposal" required></select></label>
+                <label>Crítica<select id="mission-critic" data-role="critic" required></select></label>
+                <label>Síntesis<select id="mission-synthesis" data-role="synthesis" required></select></label>
+            </fieldset>
+            <p class="simulation-note"><i data-icon="shield"></i>Simulación local · sin proveedor · sin consumo</p>
+            <div class="actions"><button id="mission-run" disabled><i data-icon="arrow"></i>Ejecutar misión</button><button id="mission-cancel" class="secondary" type="button" hidden>Cancelar</button></div>
+        </form>
+        <p id="mission-status" role="status" aria-live="polite"></p>
+        <div id="mission-steps" class="mission-steps" aria-live="polite"></div>
+        <article id="mission-result" class="card mission-result" hidden><span class="eyebrow">RESULTADO CONSOLIDADO · SINTÉTICO</span><h3>Síntesis</h3><p id="mission-answer"></p></article>
+    </section>
+    <section class="view space" id="accounts" hidden>
+        <div class="split"><h2>Mis cuentas</h2><button id="add-profile">Añadir perfil</button></div>
+        <p>Codex comparte una sesión oficial entre perfiles. Seleccionar una cuenta aquí no cambia esa sesión.</p>
+        <p role="status" id="identity-status"></p>
+        <form class="card" id="profile-form" hidden>
+            <label>Proveedor<select id="provider-select"></select></label>
+            <label>Nombre del perfil<input id="profile-name" required maxlength="80"></label>
+            <button>Guardar perfil</button>
+        </form>
+        <div id="account-list"></div>
+    </section>
+    <section class="view space" id="budget" hidden>
+        <div class="split"><h2>Consumo</h2><button id="refresh"><i data-icon="refresh"></i>Actualizar</button></div>
+        <p id="budget-account"></p>
+        <p role="status" id="status"></p>
+        <div class="card"><div class="split"><h3>Protección</h3><span class="badge" id="protection"></span></div>
+            <p id="budget-reason"></p><small id="last-updated"></small>
+        </div>
+        <div class="tiles">
+            <article class="card" id="primary-window"></article>
+            <article class="card" id="secondary-window"></article>
+            <article class="card"><h3>Créditos disponibles</h3><strong id="balance"></strong><small id="reserve"></small></article>
+        </div>
+        <details class="card"><summary>Historial de consumo</summary><div id="budget-history"></div></details>
+        <details class="card"><summary>Comprobaciones de protección</summary><p>La ejecución real está bloqueada.</p><button class="secondary" id="check-gate">Comprobar condiciones</button><p role="status" id="check-result"></p><div id="decision-history"></div></details>
+    </section>
+    <section class="view space" id="settings" hidden>
+        <h2>Ajustes</h2>
+        <div class="card"><h3>Preferencias</h3>
+            <div class="setting"><label for="appearance">Tema</label><select id="appearance"><option value="dark">Oscuro</option><option value="light">Claro</option></select></div>
+            <div class="setting"><label for="sounds">Sonidos de interacción<small>Solicitudes completadas, confirmaciones y errores importantes.</small></label><input type="checkbox" role="switch" id="sounds"></div>
+            <a href="#accounts" class="setting">Mis cuentas<i data-icon="right"></i></a>
+        </div>
+        <div class="card">
+            <h3>Preferencia de consumo</h3>
+            <p>Define cuándo avisar, reducir el uso o pausar. El razonamiento del modelo se configura por separado cuando esté disponible.</p>
+            <div id="efficiency"></div>
+            <details><summary>Controles avanzados</summary>
+                <form id="budget-settings"><div id="fields"></div><button>Guardar ajustes personalizados</button></form>
+            </details>
+        </div>
+        <p id="settings-status" role="status"></p>
+        <div class="card"><h3>Diagnóstico local</h3>
+            <p>Comprueba Nexus y prepara un informe técnico sin datos privados.</p>
+            <button id="diagnose"><i data-icon="shield"></i>Ejecutar diagnóstico</button>
+            <button class="secondary" id="diagnose-provider" hidden>Verificar conexión oficial</button>
+            <button class="secondary" id="copy-diagnostic" hidden>Copiar informe</button>
+            <pre id="diagnostic-result" aria-live="polite"></pre>
+        </div>
+    </section>
+</main>
+</body>
+</html>

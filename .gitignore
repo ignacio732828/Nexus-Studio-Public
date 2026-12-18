@@ -1,0 +1,63 @@
+# Estado local de Nexus (incluye cuentas, cuotas y preferencias).
+/data/
+/logs/
+/secrets/
+logs/
+secrets/
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite-journal
+*.sqlite3-journal
+*.log
+*.log.*
+
+# Variables de entorno y credenciales. Las plantillas públicas requieren revisión explícita.
+.env
+.env.*
+auth.json
+credentials.json
+oauth_creds.json
+config.local.json
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+id_ecdsa
+id_dsa
+.ssh/
+.codex/
+.gemini/
+
+# Copias, exportaciones y perfiles de navegador privados.
+backups/
+exports/
+browser-profile/
+browser-profiles/
+Cookies
+Cookies-journal
+Login Data
+Login Data For Account
+Local State
+screenshots/private.png
+screenshots/private/
+captures-private/
+*.sqlite-backup
+*.db-backup
+
+# Python y herramientas de desarrollo.
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
