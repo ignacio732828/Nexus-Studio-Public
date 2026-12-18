@@ -35,6 +35,34 @@ El objetivo es convertir una solicitud en un flujo de trabajo comprensible. Un a
 
 Nexus no pretende sustituir a los proveedores de IA ni prometer uso ilimitado. Su función es coordinarlos de forma responsable cuando la integración esté autorizada y validada.
 
+### Nexus Studio en ocho diagramas
+
+Explora el funcionamiento de Nexus, desde la solicitud inicial hasta la coordinación de equipos y la interfaz que se espera desarrollar. Cada ilustración distingue lo **implementado**, lo **simulado** y lo **futuro**. Selecciona una imagen para verla a tamaño completo.
+
+**[Ver la guía visual completa](docs/visual-guide/README.md)**
+
+| De una idea a una misión | Arquitectura modular |
+| :---: | :---: |
+| [![De una idea a una misión](docs/visual-guide/01-vision.svg)](docs/visual-guide/01-vision.svg) | [![Arquitectura modular](docs/visual-guide/02-arquitectura.svg)](docs/visual-guide/02-arquitectura.svg) |
+| Cómo un objetivo se convierte en un flujo coordinado con resultados revisables. | Interfaz, API local, orquestador, agentes, presupuesto y adaptadores. |
+
+| Agent Studio | Mission Control |
+| :---: | :---: |
+| [![Agent Studio](docs/visual-guide/03-agent-studio.svg)](docs/visual-guide/03-agent-studio.svg) | [![Mission Control](docs/visual-guide/04-mission-control.svg)](docs/visual-guide/04-mission-control.svg) |
+| Cómo se definen el nombre, las instrucciones y el rol de cada agente. | Etapas de propuesta, crítica y síntesis, con cancelación y trazabilidad. |
+
+| Chat individual y equipos | Nexus Connect |
+| :---: | :---: |
+| [![Chat individual y equipos](docs/visual-guide/05-modos.svg)](docs/visual-guide/05-modos.svg) | [![Nexus Connect](docs/visual-guide/06-nexus-connect.svg)](docs/visual-guide/06-nexus-connect.svg) |
+| Cuándo usar la conversación directa o una misión de varios agentes. | Conexiones actuales en lectura y condiciones para integrar proveedores reales. |
+
+| Budget Shield y privacidad | Propuesta de interfaz futura |
+| :---: | :---: |
+| [![Budget Shield y privacidad](docs/visual-guide/07-control-privacidad.svg)](docs/visual-guide/07-control-privacidad.svg) | [![Propuesta de interfaz futura](docs/visual-guide/08-interfaz-futura.svg)](docs/visual-guide/08-interfaz-futura.svg) |
+| Identidad, cuotas, permisos, límites y separación de datos locales. | Concepto visual de una experiencia unificada; no es una captura actual. |
+
+> Ilustraciones vectoriales originales, sin recursos externos. Las vistas marcadas como concepto representan objetivos de diseño, no funciones habilitadas.
+
 ## Qué se puede hacer hoy
 
 | Módulo | Función disponible |
